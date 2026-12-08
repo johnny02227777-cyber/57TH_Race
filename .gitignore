@@ -1,0 +1,15 @@
+# Build outputs
+Debug/
+Release/
+
+# IDE workspace metadata
+.metadata/
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# OS files
+Thumbs.db
+.DS_Store
