@@ -109,7 +109,7 @@ int main(void)
 		  current_digit = 0;
 	  }
 
-	  HAL_Delay(2);
+	  HAL_Delay(3);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
