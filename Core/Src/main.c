@@ -99,7 +99,8 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  Select_Digit(4);
+	  Select_Digit(0);
+	  Set_BCD(1);
 	  Set_BCD(display_digits[current_digit]);
 	  Select_Digit(current_digit);
 
@@ -219,13 +220,13 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, LD2_Pin|DD1_Pin|DD2_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5|set2_Pin|set4_Pin|DD1_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOC, DD3_Pin|DD4_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, set1_Pin|DD2_Pin|DD4_Pin|DD3_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, set1_Pin|set2_Pin|set4_Pin|set8_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(set8_GPIO_Port, set8_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin : B1_Pin */
   GPIO_InitStruct.Pin = B1_Pin;
@@ -233,26 +234,26 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(B1_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : LD2_Pin DD1_Pin DD2_Pin */
-  GPIO_InitStruct.Pin = LD2_Pin|DD1_Pin|DD2_Pin;
+  /*Configure GPIO pins : PA5 set2_Pin set4_Pin DD1_Pin */
+  GPIO_InitStruct.Pin = GPIO_PIN_5|set2_Pin|set4_Pin|DD1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : DD3_Pin DD4_Pin */
-  GPIO_InitStruct.Pin = DD3_Pin|DD4_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : set1_Pin set2_Pin set4_Pin set8_Pin */
-  GPIO_InitStruct.Pin = set1_Pin|set2_Pin|set4_Pin|set8_Pin;
+  /*Configure GPIO pins : set1_Pin DD2_Pin DD4_Pin DD3_Pin */
+  GPIO_InitStruct.Pin = set1_Pin|DD2_Pin|DD4_Pin|DD3_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : set8_Pin */
+  GPIO_InitStruct.Pin = set8_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(set8_GPIO_Port, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
@@ -279,8 +280,8 @@ void Select_Digit(uint8_t idx)
 	// 只開啟指定的位數 (0~3)
 	if (idx == 0) HAL_GPIO_WritePin(DD1_GPIO_Port, DD1_Pin, GPIO_PIN_SET);
 	else if (idx == 1) HAL_GPIO_WritePin(DD2_GPIO_Port, DD2_Pin, GPIO_PIN_SET);
-	else if (idx == 2) HAL_GPIO_WritePin(DD3_GPIO_Port, DD3_Pin, GPIO_PIN_SET);
-	else if (idx == 3) HAL_GPIO_WritePin(DD4_GPIO_Port, DD4_Pin, GPIO_PIN_SET);
+	else if (idx == 2) HAL_GPIO_WritePin(DD3_GPIO_Port, DD3_Pin, GPIO_PIN_RESET);
+	else if (idx == 3) HAL_GPIO_WritePin(DD4_GPIO_Port, DD4_Pin, GPIO_PIN_RESET);
 }
 /* USER CODE END 4 */
 

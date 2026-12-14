@@ -63,28 +63,26 @@ void Error_Handler(void);
 #define USART_TX_GPIO_Port GPIOA
 #define USART_RX_Pin GPIO_PIN_3
 #define USART_RX_GPIO_Port GPIOA
-#define LD2_Pin GPIO_PIN_5
-#define LD2_GPIO_Port GPIOA
-#define DD1_Pin GPIO_PIN_6
-#define DD1_GPIO_Port GPIOA
-#define DD2_Pin GPIO_PIN_7
-#define DD2_GPIO_Port GPIOA
-#define DD3_Pin GPIO_PIN_4
-#define DD3_GPIO_Port GPIOC
-#define DD4_Pin GPIO_PIN_5
-#define DD4_GPIO_Port GPIOC
-#define set1_Pin GPIO_PIN_0
+#define set1_Pin GPIO_PIN_10
 #define set1_GPIO_Port GPIOB
-#define set2_Pin GPIO_PIN_1
-#define set2_GPIO_Port GPIOB
-#define set4_Pin GPIO_PIN_2
-#define set4_GPIO_Port GPIOB
-#define set8_Pin GPIO_PIN_10
-#define set8_GPIO_Port GPIOB
+#define set8_Pin GPIO_PIN_7
+#define set8_GPIO_Port GPIOC
+#define set2_Pin GPIO_PIN_8
+#define set2_GPIO_Port GPIOA
+#define set4_Pin GPIO_PIN_9
+#define set4_GPIO_Port GPIOA
+#define DD1_Pin GPIO_PIN_10
+#define DD1_GPIO_Port GPIOA
 #define TMS_Pin GPIO_PIN_13
 #define TMS_GPIO_Port GPIOA
 #define TCK_Pin GPIO_PIN_14
 #define TCK_GPIO_Port GPIOA
+#define DD2_Pin GPIO_PIN_3
+#define DD2_GPIO_Port GPIOB
+#define DD4_Pin GPIO_PIN_4
+#define DD4_GPIO_Port GPIOB
+#define DD3_Pin GPIO_PIN_5
+#define DD3_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
