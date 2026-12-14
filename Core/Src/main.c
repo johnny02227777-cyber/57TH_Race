@@ -99,10 +99,10 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  Select_Digit(0);
-	  Set_BCD(1);
-	  Set_BCD(display_digits[current_digit]);
-	  Select_Digit(current_digit);
+	  Select_Digit(4);
+	  Set_BCD(7);
+	  //Set_BCD(display_digits[current_digit]);
+	  //Select_Digit(current_digit);
 
 	  current_digit++;
 	  if(current_digit >= 4)
@@ -110,7 +110,7 @@ int main(void)
 		  current_digit = 0;
 	  }
 
-	  HAL_Delay(3);
+	  HAL_Delay(5);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -272,16 +272,18 @@ void Set_BCD(uint8_t num)
 void Select_Digit(uint8_t idx)
 {
 	//先全部關閉
-	HAL_GPIO_WritePin(DD1_GPIO_Port, DD1_Pin, GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(DD1_GPIO_Port, DD1_Pin, GPIO_PIN_SET);
 	HAL_GPIO_WritePin(DD2_GPIO_Port, DD2_Pin, GPIO_PIN_RESET);
-	HAL_GPIO_WritePin(DD3_GPIO_Port, DD3_Pin, GPIO_PIN_RESET);
-	HAL_GPIO_WritePin(DD4_GPIO_Port, DD4_Pin, GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(DD3_GPIO_Port, DD3_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(DD4_GPIO_Port, DD4_Pin, GPIO_PIN_SET);
 
 	// 只開啟指定的位數 (0~3)
-	if (idx == 0) HAL_GPIO_WritePin(DD1_GPIO_Port, DD1_Pin, GPIO_PIN_SET);
-	else if (idx == 1) HAL_GPIO_WritePin(DD2_GPIO_Port, DD2_Pin, GPIO_PIN_SET);
+	if (idx == 0) HAL_GPIO_WritePin(DD1_GPIO_Port, DD1_Pin, GPIO_PIN_RESET);
+	else if (idx == 1) HAL_GPIO_WritePin(DD2_GPIO_Port, DD2_Pin, GPIO_PIN_RESET);
 	else if (idx == 2) HAL_GPIO_WritePin(DD3_GPIO_Port, DD3_Pin, GPIO_PIN_RESET);
 	else if (idx == 3) HAL_GPIO_WritePin(DD4_GPIO_Port, DD4_Pin, GPIO_PIN_RESET);
+
+
 }
 /* USER CODE END 4 */
 
